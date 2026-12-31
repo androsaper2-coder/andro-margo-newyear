@@ -853,45 +853,29 @@
 
 <!-- songs per visit -->
 <style>
-#songCard{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);z-index:90;width:min(92vw,430px);background:rgba(255,250,240,.94);border:1px solid #c9a24b;border-radius:18px;padding:14px 18px;text-align:center;box-shadow:0 14px 40px rgba(90,60,10,.28);transition:transform .8s ease;font-family:"Cairo",sans-serif;color:#5a4310}
-#songCard.show{transform:translateX(-50%) translateY(0)}
-#songCard .st{font-size:.85rem;font-weight:800;color:#a07c1f;margin:0 0 4px}
-#songCard .sc{font-size:1.12rem;font-weight:800;line-height:1.9;margin:0}
-#songCard button{margin-top:8px;background:none;border:1px solid #c9a24b;border-radius:999px;padding:4px 16px;font-family:inherit;font-weight:700;color:#8a6a14;cursor:pointer}
+#songStop{position:fixed;left:14px;bottom:14px;z-index:90;display:none;background:rgba(255,250,240,.85);border:1px solid #c9a24b;border-radius:999px;padding:5px 14px;font-family:"Cairo",sans-serif;font-size:.8rem;font-weight:700;color:#8a6a14;cursor:pointer;box-shadow:0 6px 18px rgba(90,60,10,.18)}
+#songStop.show{display:block}
 </style>
-<div id="songCard" dir="rtl"><p class="st"></p><p class="sc"></p><button type="button" id="songStop">إيقاف الأغنية</button></div>
+<button type="button" id="songStop" dir="rtl">⏸ إيقاف الأغنية</button>
 <script>
 (function(){
-var songs=[
-{id:"HVgy8Ge0GJQ",start:47,title:"بهاء سلطان — معايا",couplet:"معايا.. معايا، في يومي في نومي، في قلبي وروحي"},
-{id:"8wz2C0wx1Ts",start:85,title:"عمرو دياب — خلصت فيك كل الكلام",couplet:"حبيت ملامحك كلها، من نظرة واحدة شفتها"},
-{id:"zeEX0Of9JAk",start:61,title:"أنغام — حالة خاصة جدًا",couplet:"أنا وانت حالة خاصة جدًا، حالة مش موجودة"},
-{id:"qkxFJU7eZ5Y",start:160,title:"آمال ماهر — أنا بعشق الغنا",couplet:"خليني جنبك في حضن قلبك، خليك معايا دايمًا قريب"},
-{id:"GeAwD2hIjQw",start:164,title:"محمد فؤاد — خبيني",couplet:"مهما قطر العمر يفوت، برضو هفضل أحبك موت"},
-{id:"PiNBIvUQKQ8",start:52,title:"عمرو دياب — يا أحلى حاجة",couplet:"سنة في حبك سنة في قربك، ولا أجمل ولا أغلى ولا أحلى"}
-];
 var v=(typeof window.__visits==="number")?window.__visits:0;
-var song=songs[((v%6)+6)%6];
-var started=false,frame=null;
+var n=(((v%6)+6)%6)+1;
+var audio=null,started=false;
 function play(){
  if(started)return; started=true;
- frame=document.createElement("iframe");
- frame.width="1";frame.height="1";frame.style.cssText="position:fixed;bottom:0;left:0;opacity:0;pointer-events:none;border:0";
- frame.allow="autoplay; encrypted-media";
- frame.src="https://www.youtube.com/embed/"+song.id+"?autoplay=1&start="+song.start+"&end="+(song.start+40)+"&rel=0&playsinline=1";
- document.body.appendChild(frame);
- var card=document.getElementById("songCard");
- card.querySelector(".st").textContent="🎵 "+song.title;
- card.querySelector(".sc").textContent="«"+song.couplet+"»";
- setTimeout(function(){card.classList.add("show");},900);
- setTimeout(function(){card.classList.remove("show");},42000);
+ audio=new Audio("song"+n+".mp3");
+ audio.play().catch(function(){});
+ var btn=document.getElementById("songStop");
+ btn.classList.add("show");
+ audio.addEventListener("ended",function(){btn.classList.remove("show");});
 }
 var gate=document.getElementById("gate");
 if(gate){gate.addEventListener("click",play,{once:true});}
 document.getElementById("songStop").addEventListener("click",function(e){
  e.stopPropagation();
- if(frame){frame.remove();frame=null;}
- document.getElementById("songCard").classList.remove("show");
+ if(audio){audio.pause();audio.currentTime=0;}
+ this.classList.remove("show");
 });
 })();
 </script>
