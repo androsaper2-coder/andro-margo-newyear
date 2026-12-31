@@ -883,12 +883,15 @@ document.getElementById("songStop").addEventListener("click",function(e){
 
 <!-- next surprise button -->
 <style>
-#nextSurpriseWrap{text-align:center;padding:2.2rem 1rem 3rem}
-#nextSurprise{background:linear-gradient(135deg,#b8860b,#d4af37);color:#fff;border:none;border-radius:999px;padding:16px 38px;font-family:"Cairo",sans-serif;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 14px 34px rgba(150,110,20,.35);touch-action:manipulation}
+#nextSurpriseWrap{position:fixed;left:0;right:0;bottom:18px;z-index:9999;text-align:center;display:none;pointer-events:none}
+#nextSurprise{pointer-events:auto;background:linear-gradient(135deg,#b8860b,#d4af37);color:#fff;border:none;border-radius:999px;padding:16px 38px;font-family:"Cairo",sans-serif;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 14px 34px rgba(150,110,20,.35);touch-action:manipulation}
 #nextSurprise:active{transform:scale(.97)}
 </style>
 <div id="nextSurpriseWrap" dir="rtl"><button type="button" id="nextSurprise">خشي على المفاجأة اللي بعدها 🎁</button></div>
 <script>
+var __gate=document.getElementById("gate");
+if(__gate){__gate.addEventListener("click",function(){setTimeout(function(){document.getElementById("nextSurpriseWrap").style.display="block";},600);});}
+else{document.getElementById("nextSurpriseWrap").style.display="block";}
 document.getElementById("nextSurprise").addEventListener("click",function(){
  try{window.scrollTo(0,0);}catch(e){}
  location.reload();
